@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172122-F02B-karlsson-2016-bccb-order-nine-affine-suborbits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\omega=\\exp(2\\pi i/3)$. For every nonconstant affine family in Karlsson’s $BC_9^{(2)}$, there is one permutation of the four parameter coordinates such that one of the following forms for the reordered tuple holds for all $t$ in its parameter domain $U$.\n\n$$\\bigl(\\mu(t),-\\mu(t),-\\omega,-\\omega^2\\bigr)\\qquad\\text{or}\\qquad\\bigl(1,\\xi(t),\\omega\\xi(t),\\omega^2\\xi(t)\\bigr).$$\n\nHere $\\mu$ or $\\xi$ is a function from $\\mathbb R^p$ to $\\mathbb C$ and has modulus $1$ throughout $U$ by the unit-modulus hypothesis. The two forms are $BC_{9A}^{(1)}$ and $BC_{9B}^{(1)}$, respectively.",
+          "title": "Karlsson’s Conjecture 3 on affine suborbits of order-nine BCCB complex Hadamard matrices",
+          "value": "The conjecture classifies the possible affine motion in Karlsson’s two-parameter family. Up to a fixed permutation, the varying parameters must be an opposite pair or a rotating equilateral triple."
+        },
+        "zh": {
+          "statement": "令 $\\omega=\\exp(2\\pi i/3)$。对 Karlsson 的 $BC_9^{(2)}$ 中任意非恒定仿射族，存在一个固定的四参数坐标置换，使置换后的四元组满足下列两种形式之一，且同一形式对所有 $t\\in U$ 成立。\n\n$$\\bigl(\\mu(t),-\\mu(t),-\\omega,-\\omega^2\\bigr)\\qquad\\text{或}\\qquad\\bigl(1,\\xi(t),\\omega\\xi(t),\\omega^2\\xi(t)\\bigr).$$\n\n其中对应的 $\\mu$ 或 $\\xi$ 是从 $\\mathbb R^p$ 到 $\\mathbb C$ 的函数，由单位模假设知其在 $U$ 上的模恒为 $1$。两种形式分别是 $BC_{9A}^{(1)}$ 和 $BC_{9B}^{(1)}$。",
+          "title": "九阶 BCCB 复 Hadamard 矩阵的仿射子轨道（Karlsson 猜想 3）",
+          "value": "该猜想刻画 Karlsson 双参数族中的仿射变化。经过一个固定置换，发生变化的参数只能是一对互为相反数的单位复数，或一组共同旋转的等边三角形顶点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bengt R. Karlsson"
+        ],
+        "locator": "§8.2, Conjecture 3, printed and PDF page 8.",
+        "path": "README.md",
+        "prior_credit": "Bengt R. Karlsson constructed the two affine suborbits in §§8.1–8.2 and proposed their exhaustiveness in Conjecture 3. The TrureTuring team proved the exhaustion statement in the cited Lean declaration at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "28de65bf2c66c5b3278688c53e87af37bb10f038",
+        "sha256": "9d7e21365972ec497d99484389fcb9e69321dfd17b1bb2774cf00ed6d80d2fc5"
+      },
+      "state": "preparing",
+      "target_digest": "9c6ea35701743858e341b2dd0d16a42bc519e0b1c11133e68e35e48a737c30fc"
+    }
+  }
 }
