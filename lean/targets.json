@@ -24,6 +24,30 @@
           "value": "该猜想刻画 Karlsson 双参数族中的仿射变化。经过一个固定置换，发生变化的参数只能是一对互为相反数的单位复数，或一组共同旋转的等边三角形顶点。"
         }
       },
+      "review": {
+        "boundary_cases": "The phase and tuple equalities are on all of U, even for a disconnected open set. The exceptional ζ values and repeated coordinates remain eligible under the norm and sum conditions. The nonconstancy premise excludes the dimension-zero case.",
+        "correspondence": {
+          "conclusion": "One permutation of the four coordinates works for every point in the domain with one selected tuple form from §8.1 or §8.2.",
+          "correspondence": "The frozen English README statement and assumptions equal the decoded English request and response. The decoded Chinese fields express the same hypotheses and conclusion, and all 57 formula records match the supplied KaTeX 0.19.1 evidence.",
+          "definitions": "The BCCB entries follow (4.1)–(4.3), and the quotient fixes the first row and column as in §2. The finite-dimensional phase map gives the linear phases of the dephased matrix.",
+          "hypotheses": "The target is over a nonempty open real parameter domain, four complex-valued functions of unit modulus with sum one at every point, a dephased affine matrix, and a two-point nonconstancy witness.",
+          "reviewer": "site-review-L4Xp4o_plpdoVEXPofDX3i_l90vz-WGvQUt2pHEI4g8",
+          "scope": "The formal proposition is the exhaustion direction posed in Conjecture 3. Section 9’s numerical defect-four pieces and their possible analytic description or assembly are separate open work.",
+          "source_statement": "Conjecture 3 in §8.2 of the fixed preprint asserts that the two families constructed in §§8.1–8.2 are the only affine suborbits of BC9^(2)."
+        },
+        "dependencies": "The frozen target imports Mathlib. The solution citation imports the fixed TrureTuring module and uses its positive result. The formal elaboration of this wrapper is part of the server and repository CI workflow.",
+        "domains": "The ambient finite-dimensional real space is Fin p → ℝ for arbitrary p in ℕ. The parameter functions are complex-valued on this space and satisfy the family assumptions on the nonempty open subset U.",
+        "evidence": {
+          "audit_sha256": "6c80056db3602e260579a93147ae7eb37e21fd99b85a1ebefd399969e67070bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0dc338d68a05526e7cf5c5564cf421d7c692fe7ffea51a3a6624a74bbc0abc43"
+        },
+        "nonvacuity": "A source A-family example is μ(t) = exp(it) on U = ℝ. Its entries and normalized entries have the stipulated exponential form, and the varying coordinate gives a two-point witness.",
+        "preparer": "site-publication-28de65bf2c66c5b3278688c53e87af37bb10f038",
+        "reviewer": "site-review-L4Xp4o_plpdoVEXPofDX3i_l90vz-WGvQUt2pHEI4g8",
+        "source_sha256": "9d7e21365972ec497d99484389fcb9e69321dfd17b1bb2774cf00ed6d80d2fc5",
+        "target_digest": "9c6ea35701743858e341b2dd0d16a42bc519e0b1c11133e68e35e48a737c30fc"
+      },
       "source": {
         "authors": [
           "Bengt R. Karlsson"
@@ -34,7 +58,7 @@
         "revision": "28de65bf2c66c5b3278688c53e87af37bb10f038",
         "sha256": "9d7e21365972ec497d99484389fcb9e69321dfd17b1bb2774cf00ed6d80d2fc5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9c6ea35701743858e341b2dd0d16a42bc519e0b1c11133e68e35e48a737c30fc"
     }
   }
