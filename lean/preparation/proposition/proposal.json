@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be a nonnegative integer and $U\\subseteq\\mathbb R^p$ a nonempty open set. Let $x,y,u,w:\\mathbb R^p\\to\\mathbb C$. For every $t\\in U$, the four values have modulus $1$ and satisfy $x(t)+y(t)+u(t)+w(t)=1$.",
+      "id": "parameter-domain-and-unit-sum",
+      "lean_fragment": "  ∀ (p : ℕ) (U : Set (Fin p → ℝ)), IsOpen U → U.Nonempty →\n    ∀ x y u w : (Fin p → ℝ) → ℂ,\n      (∀ t ∈ U, ‖x t‖ = 1 ∧ ‖y t‖ = 1 ∧ ‖u t‖ = 1 ∧ ‖w t‖ = 1 ∧\n        x t + y t + u t + w t = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA=\\begin{pmatrix}1&x&x\\\\x&1&x\\\\x&x&1\\end{pmatrix},\\qquad\nB=\\begin{pmatrix}y&u&w\\\\w&y&u\\\\u&w&y\\end{pmatrix},\\qquad\nH(x,y,u,w)=\\begin{pmatrix}A&B&B^{\\mathsf T}\\\\B^{\\mathsf T}&A&B\\\\B&B^{\\mathsf T}&A\\end{pmatrix}.\n$$",
+      "id": "bccb-matrix",
+      "lean_fragment": "noncomputable def KarlssonOrderNine.bccb (x y u w : ℂ) : Matrix (Fin 9) (Fin 9) ℂ :=\n  !![1,x,x,y,u,w,y,w,u;\n     x,1,x,w,y,u,u,y,w;\n     x,x,1,u,w,y,w,u,y;\n     y,w,u,1,x,x,y,u,w;\n     u,y,w,x,1,x,w,y,u;\n     w,u,y,x,x,1,u,w,y;\n     y,u,w,y,w,u,1,x,x;\n     w,y,u,u,y,w,x,1,x;\n     u,w,y,w,u,y,x,x,1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $H(t)=H(x(t),y(t),u(t),w(t))$. With zero-based indices, its dephasing is $\\widehat H_{ab}(t)=H_{ab}(t)/(H_{a0}(t)H_{0b}(t))$.",
+      "id": "canonical-dephasing",
+      "lean_fragment": "noncomputable def KarlssonOrderNine.dephase (H : Matrix (Fin 9) (Fin 9) ℂ) :\n    Matrix (Fin 9) (Fin 9) ℂ :=\n  fun a b => H a b / (H a 0 * H 0 b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Affineness means that for every entry $(a,b)$ there are a constant $c\\in\\mathbb C$ and a real-linear map $L:\\mathbb R^p\\to\\mathbb R$ such that $\\widehat H_{ab}(t)=c\\exp(iL(t))$ for all $t\\in U$.",
+      "id": "affine-phases",
+      "lean_fragment": "def KarlssonOrderNine.IsAffineOn {p : ℕ} (U : Set (Fin p → ℝ))\n    (F : (Fin p → ℝ) → Matrix (Fin 9) (Fin 9) ℂ) : Prop :=\n  ∀ a b, ∃ (c : ℂ) (L : (Fin p → ℝ) →ₗ[ℝ] ℝ),\n    ∀ t ∈ U, F t a b = c * Complex.exp ((L t : ℂ) * Complex.I)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tuple takes distinct values at some two points of $U$.",
+      "id": "nonconstant-family",
+      "lean_fragment": "      (∃ t₁ ∈ U, ∃ t₂ ∈ U,\n        KarlssonOrderNine.params x y u w t₁ ≠ KarlssonOrderNine.params x y u w t₂) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\omega=\\exp(2\\pi i/3)$. For every nonconstant affine family in Karlsson’s $BC_9^{(2)}$, there is one permutation of the four parameter coordinates such that one of the following forms for the reordered tuple holds for all $t$ in its parameter domain $U$.\n\n$$\\bigl(\\mu(t),-\\mu(t),-\\omega,-\\omega^2\\bigr)\\qquad\\text{or}\\qquad\\bigl(1,\\xi(t),\\omega\\xi(t),\\omega^2\\xi(t)\\bigr).$$\n\nHere $\\mu$ or $\\xi$ is a function from $\\mathbb R^p$ to $\\mathbb C$ and has modulus $1$ throughout $U$ by the unit-modulus hypothesis. The two forms are $BC_{9A}^{(1)}$ and $BC_{9B}^{(1)}$, respectively.",
+      "id": "global-family-classification",
+      "lean_fragment": "      ∃ σ : Equiv.Perm (Fin 4),\n        (∃ μ : (Fin p → ℝ) → ℂ, ∀ t ∈ U,\n          KarlssonOrderNine.params x y u w t ∘ σ =\n            ![μ t, -μ t, -KarlssonOrderNine.omega, -KarlssonOrderNine.omega ^ 2]) ∨\n        (∃ ξ : (Fin p → ℝ) → ℂ, ∀ t ∈ U,\n          KarlssonOrderNine.params x y u w t ∘ σ =\n            ![1, ξ t, KarlssonOrderNine.omega * ξ t, KarlssonOrderNine.omega ^ 2 * ξ t])",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-28de65bf2c66c5b3278688c53e87af37bb10f038",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the exhaustion implication for every finite real parameter dimension, with a single coordinate permutation and family choice valid over the entire open domain. The repaired English statement and assumptions match the problem sections of the frozen README.",
+      "credit": "Bengt R. Karlsson constructed the two families in §§8.1–8.2 and proposed their exhaustiveness in Conjecture 3 of arXiv:1604.03770v1. The pinned TrureTuring result is credited as the prior formal solution.",
+      "motivation": "Karlsson identified two affine one-parameter families in his two-parameter orbit of order-nine symmetric BCCB complex Hadamard matrices. Conjecture 3 asks whether those families exhaust the possible nonconstant affine motions.",
+      "statement": "Let $\\omega=\\exp(2\\pi i/3)$. For every nonconstant affine family in Karlsson’s $BC_9^{(2)}$, there is one permutation of the four parameter coordinates such that one of the following forms for the reordered tuple holds for all $t$ in its parameter domain $U$.\n\n$$\\bigl(\\mu(t),-\\mu(t),-\\omega,-\\omega^2\\bigr)\\qquad\\text{or}\\qquad\\bigl(1,\\xi(t),\\omega\\xi(t),\\omega^2\\xi(t)\\bigr).$$\n\nHere $\\mu$ or $\\xi$ is a function from $\\mathbb R^p$ to $\\mathbb C$ and has modulus $1$ throughout $U$ by the unit-modulus hypothesis. The two forms are $BC_{9A}^{(1)}$ and $BC_{9B}^{(1)}$, respectively.",
+      "title": "Karlsson’s Conjecture 3 on affine suborbits of order-nine BCCB complex Hadamard matrices"
+    },
+    "zh": {
+      "contribution": "冻结目标把穷尽性表述为对任意有限维实参数空间的命题，同一个坐标置换和同一类在整个开参数域成立。中文题面和假设保留同样的公式、定义和量词。",
+      "credit": "Bengt R. Karlsson 在 arXiv:1604.03770v1 第 8.1–8.2 节构造这两类，并在猜想 3 提出穷尽性。固定版本的 TrureTuring 声明作为已有形式化解答引用。",
+      "motivation": "Karlsson 在九阶对称块循环复 Hadamard 矩阵的双参数轨道中识别出两类仿射单参数族。猜想 3 询问这两类是否穷尽所有非恒定的仿射变化。",
+      "statement": "令 $\\omega=\\exp(2\\pi i/3)$。对 Karlsson 的 $BC_9^{(2)}$ 中任意非恒定仿射族，存在一个固定的四参数坐标置换，使置换后的四元组满足下列两种形式之一，且同一形式对所有 $t\\in U$ 成立。\n\n$$\\bigl(\\mu(t),-\\mu(t),-\\omega,-\\omega^2\\bigr)\\qquad\\text{或}\\qquad\\bigl(1,\\xi(t),\\omega\\xi(t),\\omega^2\\xi(t)\\bigr).$$\n\n其中对应的 $\\mu$ 或 $\\xi$ 是从 $\\mathbb R^p$ 到 $\\mathbb C$ 的函数，由单位模假设知其在 $U$ 上的模恒为 $1$。两种形式分别是 $BC_{9A}^{(1)}$ 和 $BC_{9B}^{(1)}$。",
+      "title": "九阶 BCCB 复 Hadamard 矩阵的仿射子轨道（Karlsson 猜想 3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172122-F02B-karlsson-2016-bccb-order-nine-affine-suborbits",
+  "review_scope": {
+    "boundary_cases": "The phase and tuple equalities are on all of U, even for a disconnected open set. The exceptional ζ values and repeated coordinates remain eligible under the norm and sum conditions. The nonconstancy premise excludes the dimension-zero case.",
+    "correspondence": {
+      "conclusion": "One permutation of the four coordinates works for every point in the domain with one selected tuple form from §8.1 or §8.2.",
+      "correspondence": "The frozen English README statement and assumptions equal the decoded English request and response. The decoded Chinese fields express the same hypotheses and conclusion, and all 57 formula records match the supplied KaTeX 0.19.1 evidence.",
+      "definitions": "The BCCB entries follow (4.1)–(4.3), and the quotient fixes the first row and column as in §2. The finite-dimensional phase map gives the linear phases of the dephased matrix.",
+      "hypotheses": "The target is over a nonempty open real parameter domain, four complex-valued functions of unit modulus with sum one at every point, a dephased affine matrix, and a two-point nonconstancy witness.",
+      "reviewer": "site-review-L4Xp4o_plpdoVEXPofDX3i_l90vz-WGvQUt2pHEI4g8",
+      "scope": "The formal proposition is the exhaustion direction posed in Conjecture 3. Section 9’s numerical defect-four pieces and their possible analytic description or assembly are separate open work.",
+      "source_statement": "Conjecture 3 in §8.2 of the fixed preprint asserts that the two families constructed in §§8.1–8.2 are the only affine suborbits of BC9^(2)."
+    },
+    "dependencies": "The frozen target imports Mathlib. The solution citation imports the fixed TrureTuring module and uses its positive result. The formal elaboration of this wrapper is part of the server and repository CI workflow.",
+    "domains": "The ambient finite-dimensional real space is Fin p → ℝ for arbitrary p in ℕ. The parameter functions are complex-valued on this space and satisfy the family assumptions on the nonempty open subset U.",
+    "nonvacuity": "A source A-family example is μ(t) = exp(it) on U = ℝ. Its entries and normalized entries have the stipulated exponential form, and the varying coordinate gives a two-point witness.",
+    "preparer": "site-publication-28de65bf2c66c5b3278688c53e87af37bb10f038",
+    "reviewer": "site-review-L4Xp4o_plpdoVEXPofDX3i_l90vz-WGvQUt2pHEI4g8",
+    "source_sha256": "9d7e21365972ec497d99484389fcb9e69321dfd17b1bb2774cf00ed6d80d2fc5",
+    "target_digest": "9c6ea35701743858e341b2dd0d16a42bc519e0b1c11133e68e35e48a737c30fc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bengt R. Karlsson"
+    ],
+    "locator": "§8.2, Conjecture 3, printed and PDF page 8.",
+    "path": "README.md",
+    "prior_credit": "Bengt R. Karlsson constructed the two affine suborbits in §§8.1–8.2 and proposed their exhaustiveness in Conjecture 3. The TrureTuring team proved the exhaustion statement in the cited Lean declaration at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "28de65bf2c66c5b3278688c53e87af37bb10f038",
+    "sha256": "9d7e21365972ec497d99484389fcb9e69321dfd17b1bb2774cf00ed6d80d2fc5"
+  },
+  "source_digest": "9d7e21365972ec497d99484389fcb9e69321dfd17b1bb2774cf00ed6d80d2fc5",
+  "sources": {
+    "README.md": {
+      "sha256": "9d7e21365972ec497d99484389fcb9e69321dfd17b1bb2774cf00ed6d80d2fc5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Topology\n\n/-- The symmetric BCCB matrix of Karlsson's equation (4.1). -/\nnoncomputable def KarlssonOrderNine.bccb (x y u w : ℂ) : Matrix (Fin 9) (Fin 9) ℂ :=\n  !![1,x,x,y,u,w,y,w,u;\n     x,1,x,w,y,u,u,y,w;\n     x,x,1,u,w,y,w,u,y;\n     y,w,u,1,x,x,y,u,w;\n     u,y,w,x,1,x,w,y,u;\n     w,u,y,x,x,1,u,w,y;\n     y,u,w,y,w,u,1,x,x;\n     w,y,u,u,y,w,x,1,x;\n     u,w,y,w,u,y,x,x,1]\n\n/-- Normalize the first row and first column of a matrix from (4.1). -/\nnoncomputable def KarlssonOrderNine.dephase (H : Matrix (Fin 9) (Fin 9) ℂ) :\n    Matrix (Fin 9) (Fin 9) ℂ :=\n  fun a b => H a b / (H a 0 * H 0 b)\n\nnoncomputable def KarlssonOrderNine.params {p : ℕ}\n    (x y u w : (Fin p → ℝ) → ℂ) (t : Fin p → ℝ) : Fin 4 → ℂ :=\n  ![x t, y t, u t, w t]\n\ndef KarlssonOrderNine.IsAffineOn {p : ℕ} (U : Set (Fin p → ℝ))\n    (F : (Fin p → ℝ) → Matrix (Fin 9) (Fin 9) ℂ) : Prop :=\n  ∀ a b, ∃ (c : ℂ) (L : (Fin p → ℝ) →ₗ[ℝ] ℝ),\n    ∀ t ∈ U, F t a b = c * Complex.exp ((L t : ℂ) * Complex.I)\n\nnoncomputable def KarlssonOrderNine.omega : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / ((3 : ℕ) : ℂ))\n\n/-- Karlsson's Conjecture 3, with one fixed permutation on the whole domain. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (U : Set (Fin p → ℝ)), IsOpen U → U.Nonempty →\n    ∀ x y u w : (Fin p → ℝ) → ℂ,\n      (∀ t ∈ U, ‖x t‖ = 1 ∧ ‖y t‖ = 1 ∧ ‖u t‖ = 1 ∧ ‖w t‖ = 1 ∧\n        x t + y t + u t + w t = 1) →\n      KarlssonOrderNine.IsAffineOn U\n        (fun t => KarlssonOrderNine.dephase (KarlssonOrderNine.bccb (x t) (y t) (u t) (w t))) →\n      (∃ t₁ ∈ U, ∃ t₂ ∈ U,\n        KarlssonOrderNine.params x y u w t₁ ≠ KarlssonOrderNine.params x y u w t₂) →\n      ∃ σ : Equiv.Perm (Fin 4),\n        (∃ μ : (Fin p → ℝ) → ℂ, ∀ t ∈ U,\n          KarlssonOrderNine.params x y u w t ∘ σ =\n            ![μ t, -μ t, -KarlssonOrderNine.omega, -KarlssonOrderNine.omega ^ 2]) ∨\n        (∃ ξ : (Fin p → ℝ) → ℂ, ∀ t ∈ U,\n          KarlssonOrderNine.params x y u w t ∘ σ =\n            ![1, ξ t, KarlssonOrderNine.omega * ξ t, KarlssonOrderNine.omega ^ 2 * ξ t])\n",
+    "state": "preparing",
+    "target_digest": "9c6ea35701743858e341b2dd0d16a42bc519e0b1c11133e68e35e48a737c30fc"
+  },
+  "target_id": "proposition"
+}

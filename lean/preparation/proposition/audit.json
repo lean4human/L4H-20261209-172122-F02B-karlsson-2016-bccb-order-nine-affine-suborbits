@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is permitted. In that dimension the later nonconstancy premise is impossible. Repeated coordinates and exceptional ζ values remain in scope.",
+      "clause": "parameter-domain-and-unit-sum",
+      "conclusion": "The norm and sum constraints identify the BC9^(2) family to which the classification implication applies.",
+      "definitions": "The ambient space is Fin p → ℝ, with the standard finite-dimensional real topology, and the four functions take complex values.",
+      "dependencies": "Paper §4 specifies unit parameters and §5 shows the sum-one sufficiency through (5.1), which §6 uses to describe the orbit.",
+      "hypotheses": "Each complex parameter has modulus one and the complex sum is one, as in the unitarity branch of Karlsson’s §§5–6.",
+      "nonvacuity": "Nonempty U supplies parameter points and the later distinct-tuple condition supplies genuine variation.",
+      "quantifiers": "The statement quantifies every natural p, every open nonempty U, and every choice of the four functions. All four norm equalities and the sum equality hold at every t in U.",
+      "scope_and_credit": "This is Karlsson’s sum-one orbit. The sum-minus-two branch in Theorem 1 represents the separate finite set BC9(−2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nine diagonal entries are one, including H00. The formula applies at repeated values and at the domain boundaries discussed in §10.",
+      "clause": "bccb-matrix",
+      "conclusion": "Expanding the blocks gives precisely the 81 entries in Karlsson’s equation (4.1) and the frozen bccb definition.",
+      "definitions": "A has diagonal ones and off-diagonal x. B has rows (y,u,w), (w,y,u), and (u,w,y), and the displayed block arrangement uses its transpose.",
+      "dependencies": "Paper equations (4.1)–(4.3) and Target.lean lines 6–15 specify the same matrix in entry and block form.",
+      "hypotheses": "Unit modulus of the four parameters supplies unit modulus of each entry. Their sum supplies the source unitarity condition.",
+      "nonvacuity": "For any tuple on the unit sum-one locus the displayed block matrix is fully determined, including at ζ = ±1.",
+      "quantifiers": "At each parameter point the matrix entries are indexed by Fin 9 × Fin 9 and determined by the four values at that point.",
+      "scope_and_credit": "Karlsson’s BCCB construction is the matrix under classification. Section 4 property (1) supplies its coordinate permutation symmetry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a or b is zero the quotient is one. For arbitrary matrices the canonical quotient would also need the H00 factor.",
+      "clause": "canonical-dephasing",
+      "conclusion": "The resulting matrix is the canonical dephased representative of the BCCB realization, as required by the affine premise.",
+      "definitions": "The entry H_ab is divided by H_a0 H_0b. Since H00 is one for (4.1), this makes the first row and column equal to one.",
+      "dependencies": "Paper §2 p. 2 specifies both normalized axes and (4.1) has H00 = 1. Target.lean lines 18–20 encode the quotient.",
+      "hypotheses": "The entries H_a0 and H_0b are either one or unit-modulus coordinates, so the denominator is nonzero throughout U.",
+      "nonvacuity": "All normalization factors on the stated locus are nonzero, so the displayed quotient is meaningful at every t in U.",
+      "quantifiers": "For each pair of zero-based matrix indices a,b, the formula uses the same parameter point for all three matrix entries.",
+      "scope_and_credit": "The review follows the canonical dephasing used in the fixed archive reading of Karlsson’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A linear map may be zero for a constant matrix entry. The same coefficient and map apply over all components of U.",
+      "clause": "affine-phases",
+      "conclusion": "The phase condition is a premise for classifying the original parameter tuples after a fixed permutation.",
+      "definitions": "The coefficient absorbs the fixed phase of the entry, and Complex.exp uses the real linear form embedded in ℂ and multiplied by I.",
+      "dependencies": "Paper §2 defines linear phases in the dephased representative, and the archive’s issue #19395 reading specifies c exp(iL(t)) on an open parameter domain.",
+      "hypotheses": "Affineness concerns the dephased matrix of the frozen BCCB family. Each coefficient has unit modulus by the entry formula on nonempty U.",
+      "nonvacuity": "The classification admits varying examples. On ℝ the first A-family coordinate can be exp(it), with all dephased entries then constant multiples of integer-frequency exponentials.",
+      "quantifiers": "For each matrix entry a,b there exist one c and one real-linear L such that the phase formula holds for every t in U.",
+      "scope_and_credit": "This formal affine-family reading retains arbitrary finite parameter dimension and allows restriction of a source suborbit to an open parameter domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One varying coordinate would suffice for the nonconstancy premise. Several coordinates are allowed to stay fixed.",
+      "clause": "nonconstant-family",
+      "conclusion": "The classification implication concerns positive variation in the parameter tuple, matching the source affine suborbit question.",
+      "definitions": "The tuple definition lists the four complex coordinates in the order x,y,u,w. Unequal tuples differ in a coordinate.",
+      "dependencies": "Target.lean lines 22–24 and 42–43 define and compare the tuples. Both publication languages express the same two-point witness.",
+      "hypotheses": "Nonconstancy is checked after imposing the norm, sum and dephased affineness premises on the family.",
+      "nonvacuity": "The explicit witnesses exclude the empty and constant cases, including the ambient dimension-zero case.",
+      "quantifiers": "Existential witnesses t₁ and t₂ both lie in U, and the function-valued tuples evaluated there are unequal.",
+      "scope_and_credit": "The archive records the nonconstant restriction in issue #19395, consistent with the positive-dimensional orbits of Karlsson’s §8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The families may meet at specific parameter values, for example μ = 1 and ξ = −1 in §10. One branch still applies on the whole parameter domain.",
+      "clause": "global-family-classification",
+      "conclusion": "The implication gives containment in a single A or B family after a single fixed coordinate permutation, which is the exhaustion direction of Conjecture 3.",
+      "definitions": "The tuples are (μ,−μ,−ω,−ω²) and (1,ξ,ωξ,ω²ξ), with ω = exp(2πi/3) from the frozen definition on lines 31–32.",
+      "dependencies": "Paper §8.1 (8.1), §8.2 (8.2) and Conjecture 3 supply both forms. Target.lean lines 44–50 encode the global order of the quantifiers.",
+      "hypotheses": "Each witness has unit modulus on U because it is one coordinate of the reordered tuple. The conclusion requires the previously stated affine and nonconstancy premises.",
+      "nonvacuity": "Sections 8.1–8.2 exhibit each family with a freely varying unit-circle parameter, supplying the two forms that the conjecture classifies.",
+      "quantifiers": "One existential coordinate permutation precedes the disjunction, and each chosen branch has one ambient witness function followed by a universal quantifier over U.",
+      "scope_and_credit": "Karlsson constructed both families and proposed exhaustion in 2016. The positive Lean result at the fixed TrureTuring revision is credited as the prior solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0dc338d68a05526e7cf5c5564cf421d7c692fe7ffea51a3a6624a74bbc0abc43",
+  "repository": "lean4human/L4H-20261209-172122-F02B-karlsson-2016-bccb-order-nine-affine-suborbits",
+  "reviewer_operation": "site-review-L4Xp4o_plpdoVEXPofDX3i_l90vz-WGvQUt2pHEI4g8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six frozen README excerpts account for the real parameter domain and sum-one locus, all BCCB matrix entries, canonical dephasing, affine phases, nonconstancy, and the global alternatives of Conjecture 3. The definitions and classification are located in §§2, 4–6 and 8.1–8.2 of arXiv:1604.03770v1. Section 9 separately records unnumbered analytic and assembly tasks for numerical defect-four pieces.",
+  "source_digest": "9d7e21365972ec497d99484389fcb9e69321dfd17b1bb2774cf00ed6d80d2fc5",
+  "target_id": "proposition"
+}
